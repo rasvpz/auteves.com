@@ -175,7 +175,7 @@
                 pdf.setTextColor(244, 224, 224);
                 pdf.setFont('helvetica', 'bold');
                 pdf.setFontSize(27);
-                pdf.text('SAMPLE - NOT VALID FOR EXAM', pageWidth / 2, 154, {
+                pdf.text('Computer Generator Hall Ticket', pageWidth / 2, 154, {
                     align: 'center',
                     angle: 35
                 });
@@ -197,11 +197,11 @@
 
                 pdf.setFont('helvetica', 'bold');
                 pdf.setFontSize(18);
-                pdf.text('DEMO HALL TICKET', pageWidth / 2, 50, { align: 'center' });
+                pdf.text('HALL TICKET', pageWidth / 2, 50, { align: 'center' });
                 pdf.setTextColor(75, 85, 99);
                 pdf.setFont('helvetica', 'normal');
                 pdf.setFontSize(9);
-                pdf.text('Generated from temporary demo records - not an official exam document', pageWidth / 2, 57, {
+                pdf.text('**This Hall Ticket is valid for both Theory and Practical Examinations. It must bear a proper photograph of the candidate and the official seal to be considered valid.**', pageWidth / 2, 57, {
                     align: 'center'
                 });
 
@@ -211,7 +211,7 @@
                 pdf.setTextColor(150, 25, 25);
                 pdf.setFont('helvetica', 'bold');
                 pdf.setFontSize(11);
-                pdf.text('SAMPLE - NOT VALID FOR EXAM', pageWidth / 2, 69, { align: 'center' });
+                pdf.text('KCSM', pageWidth / 2, 69, { align: 'center' });
 
                 const fields = [
                     ['Candidate Name', student.candidateName],
@@ -267,7 +267,7 @@
                 });
                 pdf.setFont('helvetica', 'normal');
                 pdf.setFontSize(8);
-                pdf.text('This sample is not valid for examination or identity verification.', pageWidth / 2, 275, {
+                pdf.text('This sample is not valid for examination or identity verification. Any document without a proper photograph and an official seal will not be considered valid.', pageWidth / 2, 275, {
                     align: 'center'
                 });
 
@@ -277,7 +277,7 @@
                 message.textContent = 'Your sample demo PDF download has started.';
                 message.classList.add('is-success');
             } catch (error) {
-                console.error('Unable to generate demo hall ticket:', error);
+                console.error('Unable to generate hall ticket:', error);
                 message.textContent = 'Unable to generate the sample PDF right now. Please try again later.';
             } finally {
                 submitButton.disabled = false;
