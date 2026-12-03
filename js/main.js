@@ -246,7 +246,7 @@
                 pdf.setTextColor(75, 85, 99);
                 pdf.setFont('helvetica', 'bold');
                 pdf.setFontSize(7);
-                pdf.text('DEMO AVATAR - PLACEHOLDER', 169, 142, { align: 'center' });
+                pdf.text('Fix your photo here', 169, 142, { align: 'center' });
 
                 pdf.setDrawColor(190, 198, 208);
                 pdf.line(20, 236, pageWidth - 20, 236);
