@@ -118,25 +118,85 @@
                     return;
                 }
 
-                const ticketResponse = await fetch(student.ticketPath);
-                if (!ticketResponse.ok) {
-                    message.textContent = 'The hall ticket PDF is not available on the site yet. Please contact the academy.';
-                    return;
+                if (!window.jspdf || typeof window.jspdf.jsPDF !== 'function') {
+                    throw new Error('The PDF generator library did not load.');
                 }
 
-                const downloadLink = document.createElement('a');
-                downloadLink.href = URL.createObjectURL(await ticketResponse.blob());
-                downloadLink.download = student.fileName;
-                document.body.appendChild(downloadLink);
-                downloadLink.click();
-                downloadLink.remove();
-                setTimeout(() => URL.revokeObjectURL(downloadLink.href), 1000);
+                const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
 
-                message.textContent = 'Your hall ticket download has started.';
+                pdf.setFillColor(255, 246, 246);
+                pdf.rect(0, 0, pageWidth, 45, 'F');
+                pdf.setDrawColor(170, 35, 35);
+                pdf.setLineWidth(1);
+                pdf.rect(10, 10, pageWidth - 20, pageHeight - 20);
+
+                pdf.setTextColor(150, 25, 25);
+                pdf.setFont('helvetica', 'bold');
+                pdf.setFontSize(12);
+                pdf.text('AUTEVES ACADEMY', pageWidth / 2, 24, { align: 'center' });
+                pdf.setFontSize(22);
+                pdf.text('DEMO HALL TICKET', pageWidth / 2, 35, { align: 'center' });
+
+                pdf.setTextColor(244, 220, 220);
+                pdf.setFontSize(27);
+                pdf.text('SAMPLE - NOT VALID FOR EXAM', pageWidth / 2, 154, {
+                    align: 'center',
+                    angle: 35
+                });
+
+                pdf.setTextColor(75, 85, 99);
+                pdf.setFont('helvetica', 'normal');
+                pdf.setFontSize(10);
+                pdf.text('Generated from temporary demo records. Not an official exam document.', pageWidth / 2, 53, {
+                    align: 'center'
+                });
+
+                const fields = [
+                    ['Candidate Name', student.candidateName],
+                    ['Center Code', student.centerCode],
+                    ['Registration Number', student.regNo],
+                    ['Course', student.courseName],
+                    ['Exam', student.examTitle || hallTicketData.title],
+                    ['Exam Date', student.examDate],
+                    ['Reporting Time', student.examTime]
+                ];
+                let y = 76;
+                fields.forEach(([label, value]) => {
+                    pdf.setTextColor(100, 116, 139);
+                    pdf.setFont('helvetica', 'bold');
+                    pdf.setFontSize(9);
+                    pdf.text(label.toUpperCase(), 25, y);
+                    pdf.setTextColor(31, 41, 55);
+                    pdf.setFont('helvetica', 'normal');
+                    pdf.setFontSize(13);
+                    const valueLines = pdf.splitTextToSize(String(value || 'Not provided'), pageWidth - 50);
+                    pdf.text(valueLines, 25, y + 7);
+                    y += 18 + (valueLines.length - 1) * 6;
+                });
+
+                pdf.setFillColor(255, 235, 235);
+                pdf.setDrawColor(170, 35, 35);
+                pdf.roundedRect(20, pageHeight - 42, pageWidth - 40, 18, 2, 2, 'FD');
+                pdf.setTextColor(150, 25, 25);
+                pdf.setFont('helvetica', 'bold');
+                pdf.setFontSize(15);
+                pdf.text('SAMPLE - NOT VALID FOR EXAM', pageWidth / 2, pageHeight - 30, { align: 'center' });
+                pdf.setFont('helvetica', 'normal');
+                pdf.setFontSize(8);
+                pdf.text('For demonstration only. Do not present for examination or identity verification.', pageWidth / 2, pageHeight - 16, {
+                    align: 'center'
+                });
+
+                const safeRegNo = String(student.regNo).replace(/[^A-Za-z0-9_-]/g, '');
+                pdf.save(`Hall-Ticket-Demo-${safeRegNo}.pdf`);
+
+                message.textContent = 'Your sample demo PDF download has started.';
                 message.classList.add('is-success');
             } catch (error) {
-                console.error('Unable to look up hall ticket:', error);
-                message.textContent = 'Unable to load hall ticket data right now. Please try again later.';
+                console.error('Unable to generate demo hall ticket:', error);
+                message.textContent = 'Unable to generate the sample PDF right now. Please try again later.';
             } finally {
                 submitButton.disabled = false;
             }
