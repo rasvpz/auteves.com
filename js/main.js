@@ -201,7 +201,10 @@
                 pdf.setTextColor(75, 85, 99);
                 pdf.setFont('helvetica', 'normal');
                 pdf.setFontSize(9);
-                pdf.text('**This Hall Ticket is valid for both Theory and Practical Examinations. It must bear a proper photograph of the candidate and the official seal to be considered valid.**', pageWidth / 2, 57, {
+                pdf.text('**This Hall Ticket is valid for both Theory and Practical Examinations.**', pageWidth / 2, 57, {
+                    align: 'center'
+                });
+                pdf.text('** It must bear a proper photograph of the candidate and the official seal to be considered valid.**', pageWidth / 2, 57, {
                     align: 'center'
                 });
 
@@ -267,7 +270,10 @@
                 });
                 pdf.setFont('helvetica', 'normal');
                 pdf.setFontSize(8);
-                pdf.text('This sample is not valid for examination or identity verification. Any document without a proper photograph and an official seal will not be considered valid.', pageWidth / 2, 275, {
+                pdf.text('This sample is not valid for examination or identity verification. ', pageWidth / 2, 275, {
+                    align: 'center'
+                });
+                pdf.text('Any document without a proper photograph and an official seal will not be considered valid.', pageWidth / 2, 275, {
                     align: 'center'
                 });
 
