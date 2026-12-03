@@ -118,12 +118,19 @@
                     return;
                 }
 
+                const ticketResponse = await fetch(student.ticketPath);
+                if (!ticketResponse.ok) {
+                    message.textContent = 'The hall ticket PDF is not available on the site yet. Please contact the academy.';
+                    return;
+                }
+
                 const downloadLink = document.createElement('a');
-                downloadLink.href = student.ticketPath;
+                downloadLink.href = URL.createObjectURL(await ticketResponse.blob());
                 downloadLink.download = student.fileName;
                 document.body.appendChild(downloadLink);
                 downloadLink.click();
                 downloadLink.remove();
+                setTimeout(() => URL.revokeObjectURL(downloadLink.href), 1000);
 
                 message.textContent = 'Your hall ticket download has started.';
                 message.classList.add('is-success');
