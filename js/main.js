@@ -89,6 +89,36 @@
     /* ============ HALL TICKET LOOKUP (DEMO DATA) ============ */
     const hallTicketForm = document.getElementById('hallTicketForm');
     if (hallTicketForm) {
+        const loadAvatarAsPng = async (path) => {
+            const response = await fetch(path);
+            if (!response.ok) {
+                throw new Error(`Demo avatar request failed (${response.status}).`);
+            }
+
+            const avatarUrl = URL.createObjectURL(await response.blob());
+            try {
+                const avatar = new Image();
+                await new Promise((resolve, reject) => {
+                    avatar.onload = resolve;
+                    avatar.onerror = () => reject(new Error('Unable to load the demo avatar.'));
+                    avatar.src = avatarUrl;
+                });
+
+                const canvas = document.createElement('canvas');
+                canvas.width = avatar.naturalWidth;
+                canvas.height = avatar.naturalHeight;
+                const context = canvas.getContext('2d');
+                if (!context) {
+                    throw new Error('Unable to prepare the demo avatar for the PDF.');
+                }
+
+                context.drawImage(avatar, 0, 0);
+                return canvas.toDataURL('image/png');
+            } finally {
+                URL.revokeObjectURL(avatarUrl);
+            }
+        };
+
         hallTicketForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -126,32 +156,62 @@
                 const pageWidth = pdf.internal.pageSize.getWidth();
                 const pageHeight = pdf.internal.pageSize.getHeight();
 
-                pdf.setFillColor(255, 246, 246);
-                pdf.rect(0, 0, pageWidth, 45, 'F');
-                pdf.setDrawColor(170, 35, 35);
-                pdf.setLineWidth(1);
-                pdf.rect(10, 10, pageWidth - 20, pageHeight - 20);
+                pdf.setFillColor(255, 255, 255);
+                pdf.rect(0, 0, pageWidth, pageHeight, 'F');
+                pdf.setDrawColor(224, 228, 233);
+                pdf.setLineWidth(0.2);
+                for (let row = -1; row < 13; row++) {
+                    const centerY = row * 26;
+                    const offset = row % 2 === 0 ? 0 : 18;
+                    for (let col = -1; col < 8; col++) {
+                        const centerX = col * 36 + offset;
+                        pdf.line(centerX, centerY - 13, centerX + 18, centerY);
+                        pdf.line(centerX + 18, centerY, centerX, centerY + 13);
+                        pdf.line(centerX, centerY + 13, centerX - 18, centerY);
+                        pdf.line(centerX - 18, centerY, centerX, centerY - 13);
+                    }
+                }
 
-                pdf.setTextColor(150, 25, 25);
+                pdf.setTextColor(244, 224, 224);
                 pdf.setFont('helvetica', 'bold');
-                pdf.setFontSize(12);
-                pdf.text('AUTEVES ACADEMY', pageWidth / 2, 24, { align: 'center' });
-                pdf.setFontSize(22);
-                pdf.text('DEMO HALL TICKET', pageWidth / 2, 35, { align: 'center' });
-
-                pdf.setTextColor(244, 220, 220);
                 pdf.setFontSize(27);
                 pdf.text('SAMPLE - NOT VALID FOR EXAM', pageWidth / 2, 154, {
                     align: 'center',
                     angle: 35
                 });
 
-                pdf.setTextColor(75, 85, 99);
+                pdf.setDrawColor(170, 35, 35);
+                pdf.setLineWidth(0.8);
+                pdf.rect(10, 10, pageWidth - 20, pageHeight - 20);
+
+                pdf.setTextColor(150, 25, 25);
+                pdf.setFont('helvetica', 'bold');
+                pdf.setFontSize(16);
+                pdf.text('KERALA COMPUTER SAKSHARATHA MISSION', pageWidth / 2, 23, { align: 'center' });
                 pdf.setFont('helvetica', 'normal');
                 pdf.setFontSize(10);
-                pdf.text('Generated from temporary demo records. Not an official exam document.', pageWidth / 2, 53, {
+                pdf.text('Associated with Auteves Academy, Cherpulassery', pageWidth / 2, 31, { align: 'center' });
+                pdf.setDrawColor(170, 35, 35);
+                pdf.setLineWidth(1);
+                pdf.line(20, 38, pageWidth - 20, 38);
+
+                pdf.setFont('helvetica', 'bold');
+                pdf.setFontSize(18);
+                pdf.text('DEMO HALL TICKET', pageWidth / 2, 50, { align: 'center' });
+                pdf.setTextColor(75, 85, 99);
+                pdf.setFont('helvetica', 'normal');
+                pdf.setFontSize(9);
+                pdf.text('Generated from temporary demo records - not an official exam document', pageWidth / 2, 57, {
                     align: 'center'
                 });
+
+                pdf.setFillColor(255, 235, 235);
+                pdf.setDrawColor(170, 35, 35);
+                pdf.roundedRect(40, 62, pageWidth - 80, 10, 1.5, 1.5, 'FD');
+                pdf.setTextColor(150, 25, 25);
+                pdf.setFont('helvetica', 'bold');
+                pdf.setFontSize(11);
+                pdf.text('SAMPLE - NOT VALID FOR EXAM', pageWidth / 2, 69, { align: 'center' });
 
                 const fields = [
                     ['Candidate Name', student.candidateName],
@@ -162,7 +222,7 @@
                     ['Exam Date', student.examDate],
                     ['Reporting Time', student.examTime]
                 ];
-                let y = 76;
+                let y = 88;
                 fields.forEach(([label, value]) => {
                     pdf.setTextColor(100, 116, 139);
                     pdf.setFont('helvetica', 'bold');
@@ -171,21 +231,43 @@
                     pdf.setTextColor(31, 41, 55);
                     pdf.setFont('helvetica', 'normal');
                     pdf.setFontSize(13);
-                    const valueLines = pdf.splitTextToSize(String(value || 'Not provided'), pageWidth - 50);
+                    const valueLines = pdf.splitTextToSize(String(value || 'Not provided'), 105);
                     pdf.text(valueLines, 25, y + 7);
-                    y += 18 + (valueLines.length - 1) * 6;
+                    y += 20 + (valueLines.length - 1) * 6;
                 });
+
+                pdf.setFillColor(230, 240, 251);
+                pdf.setDrawColor(160, 185, 215);
+                pdf.rect(148, 88, 42, 49, 'FD');
+                pdf.addImage(await loadAvatarAsPng(student.photo), 'PNG', 150, 90, 38, 44);
+                pdf.setTextColor(75, 85, 99);
+                pdf.setFont('helvetica', 'bold');
+                pdf.setFontSize(7);
+                pdf.text('DEMO AVATAR - PLACEHOLDER', 169, 142, { align: 'center' });
+
+                pdf.setDrawColor(190, 198, 208);
+                pdf.line(20, 236, pageWidth - 20, 236);
+                pdf.setTextColor(31, 41, 55);
+                pdf.setFont('helvetica', 'bold');
+                pdf.setFontSize(10);
+                pdf.text('PHOTO AND SEAL NOTE', 20, 244);
+                pdf.setFont('helvetica', 'normal');
+                pdf.setFontSize(8);
+                pdf.text('This avatar is a placeholder. For a real exam, confirm photo and seal requirements', 20, 251);
+                pdf.text('directly with the authorized issuing centre. No official photo or seal is represented here.', 20, 257);
 
                 pdf.setFillColor(255, 235, 235);
                 pdf.setDrawColor(170, 35, 35);
-                pdf.roundedRect(20, pageHeight - 42, pageWidth - 40, 18, 2, 2, 'FD');
+                pdf.roundedRect(20, 264, pageWidth - 40, 14, 1.5, 1.5, 'FD');
                 pdf.setTextColor(150, 25, 25);
                 pdf.setFont('helvetica', 'bold');
-                pdf.setFontSize(15);
-                pdf.text('SAMPLE - NOT VALID FOR EXAM', pageWidth / 2, pageHeight - 30, { align: 'center' });
+                pdf.setFontSize(9);
+                pdf.text('At examination time, carry the valid ticket issued by the exam authority.', pageWidth / 2, 270, {
+                    align: 'center'
+                });
                 pdf.setFont('helvetica', 'normal');
                 pdf.setFontSize(8);
-                pdf.text('For demonstration only. Do not present for examination or identity verification.', pageWidth / 2, pageHeight - 16, {
+                pdf.text('This sample is not valid for examination or identity verification.', pageWidth / 2, 275, {
                     align: 'center'
                 });
 
