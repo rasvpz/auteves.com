@@ -20,7 +20,8 @@
       "ticketPath": "assets/studentsData/hallTicket27027.pdf",
       "fileName": "Hall-Ticket(KCSM).pdf",
       "examDate": "2026-15-15",
-      "examTime": "09:45 AM"
+      "examTime": "09:45 AM",
+      "status": "active"
     },
     {
     "centerCode": "B201",
@@ -32,7 +33,8 @@
     "ticketPath": "assets/studentsData/hallTicket27028.pdf",
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-15-15",
-    "examTime": "09:45 AM"
+    "examTime": "09:45 AM",
+    "status": "active"
   },
   {
     "centerCode": "B201",
@@ -44,7 +46,8 @@
     "ticketPath": "assets/studentsData/hallTicket27029.pdf",
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-15-15",
-    "examTime": "09:45 AM"
+    "examTime": "09:45 AM",
+    "status": "active"
   },
   {
     "centerCode": "B201",
@@ -56,7 +59,8 @@
     "ticketPath": "assets/studentsData/hallTicket27030.pdf",
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-15-15",
-    "examTime": "09:45 AM"
+    "examTime": "09:45 AM",
+    "status": "active"
   },
   {
     "centerCode": "B201",
@@ -68,7 +72,8 @@
     "ticketPath": "assets/studentsData/hallTicket27031.pdf",
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-15-15",
-    "examTime": "09:45 AM"
+    "examTime": "09:45 AM",
+    "status": "active"
   },
   {
     "centerCode": "B201",
@@ -80,7 +85,22 @@
     "ticketPath": "assets/studentsData/hallTicket27032.pdf",
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-15-15",
-    "examTime": "09:45 AM"
+    "examTime": "09:45 AM",
+    "status": "active"
+
+  },
+    {
+    "centerCode": "B201",
+    "regNo": "27033",
+    "candidateName": "Naheeda CT",
+    "courseName": "CFA",
+    "examTitle": "CERTIFIED FINANCIAL ACCOUNTANT 2026",
+    "photo": "assets/studentsData/AUA2026001.svg",
+    "ticketPath": "assets/studentsData/hallTicket27033.pdf",
+    "fileName": "Hall-Ticket(KCSM).pdf",
+    "examDate": "2026-15-15",
+    "examTime": "09:45 AM",
+    "status": "active"
   }
 
   ]
