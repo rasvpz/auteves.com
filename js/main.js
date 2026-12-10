@@ -89,6 +89,30 @@
     /* ============ HALL TICKET LOOKUP (DEMO DATA) ============ */
     const hallTicketForm = document.getElementById('hallTicketForm');
     if (hallTicketForm) {
+        const downloadAvailableAt = new Date('2026-12-12T09:00:00+05:30').getTime();
+        const submitButton = hallTicketForm.querySelector('button[type="submit"]');
+        const countdown = document.getElementById('hallTicketCountdown');
+        let isGenerating = false;
+
+        const updateDownloadAvailability = () => {
+            const remainingSeconds = Math.ceil((downloadAvailableAt - Date.now()) / 1000);
+            submitButton.disabled = isGenerating || remainingSeconds > 0;
+
+            if (remainingSeconds <= 0) {
+                countdown.textContent = 'Available now';
+                return;
+            }
+
+            const days = Math.floor(remainingSeconds / 86400);
+            const hours = Math.floor((remainingSeconds % 86400) / 3600);
+            const minutes = Math.floor((remainingSeconds % 3600) / 60);
+            const seconds = remainingSeconds % 60;
+            countdown.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        };
+
+        updateDownloadAvailability();
+        window.setInterval(updateDownloadAvailability, 1000);
+
         const loadAvatarAsPng = async (path) => {
             const response = await fetch(path);
             if (!response.ok) {
@@ -121,14 +145,15 @@
 
         hallTicketForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (Date.now() < downloadAvailableAt) return;
 
             const centerCode = hallTicketForm.elements.centerCode.value.trim().toUpperCase();
             const regNo = hallTicketForm.elements.regNo.value.trim().toUpperCase();
             const message = document.getElementById('hallTicketMessage');
-            const submitButton = hallTicketForm.querySelector('button[type="submit"]');
 
             message.textContent = '';
             message.classList.remove('is-success');
+            isGenerating = true;
             submitButton.disabled = true;
 
             try {
@@ -280,7 +305,8 @@
                 console.error('Unable to generate hall ticket:', error);
                 message.textContent = 'Unable to generate the sample PDF right now. Please try again later.';
             } finally {
-                submitButton.disabled = false;
+                isGenerating = false;
+                updateDownloadAvailability();
             }
         });
     }

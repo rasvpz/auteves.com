@@ -2350,6 +2350,8 @@ section {
     box-shadow: 0 0 0 0.2rem rgba(0, 194, 255, 0.18);
 }
 .btn-hall-ticket {
+    display: flex;
+    align-items: center;
     min-height: 48px;
     border: 0;
     border-radius: 10px;
@@ -2357,6 +2359,15 @@ section {
     color: var(--white);
     font-weight: 700;
     transition: var(--transition-fast);
+}
+.hall-ticket-countdown {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.btn-hall-ticket:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
 }
 .btn-hall-ticket:hover,
 .btn-hall-ticket:focus-visible {

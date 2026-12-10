@@ -1318,8 +1318,9 @@
                         <input type="text" class="form-control" id="hallTicketRegNo" name="regNo" placeholder="Your Registration Number" autocomplete="off" required>
                     </div>
                     <p id="hallTicketMessage" class="hall-ticket-message" role="status" aria-live="polite"></p>
-                    <button type="submit" class="btn btn-hall-ticket w-100">
-                        <i class="bi bi-download me-2"></i>Generate Demo PDF
+                    <button type="submit" class="btn btn-hall-ticket w-100" disabled>
+                        <i class="bi bi-download me-2"></i>Download
+                        <span id="hallTicketCountdown" class="hall-ticket-countdown ms-auto" aria-live="off"></span>
                     </button>
                 </form>
             </div>
