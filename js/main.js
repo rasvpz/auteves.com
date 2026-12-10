@@ -96,10 +96,10 @@
 
         const updateDownloadAvailability = () => {
             const remainingSeconds = Math.ceil((downloadAvailableAt - Date.now()) / 1000);
-            submitButton.disabled = isGenerating || remainingSeconds > 0;
+            submitButton.disabled = isGenerating || remainingSeconds <= 0;
 
             if (remainingSeconds <= 0) {
-                countdown.textContent = 'Available now';
+                countdown.textContent = 'Download closed';
                 return;
             }
 
@@ -145,7 +145,7 @@
 
         hallTicketForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (Date.now() < downloadAvailableAt) return;
+            if (Date.now() >= downloadAvailableAt) return;
 
             const centerCode = hallTicketForm.elements.centerCode.value.trim().toUpperCase();
             const regNo = hallTicketForm.elements.regNo.value.trim().toUpperCase();
