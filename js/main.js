@@ -417,7 +417,7 @@
             { title: 'Zoho Books', icon: 'fa-solid fa-book-open', duration: '4 Weeks', projects: 4, level: 'Intermediate', fee: '₹6,499' },
             { title: 'Gulf VAT', icon: 'fa-solid fa-landmark', duration: '3 Weeks', projects: 3, level: 'Intermediate', fee: '₹5,999' },
             { title: 'DIFA', icon: 'fa-solid fa-certificate', duration: '6 Months', projects: 8, level: 'Advanced', fee: '₹24,999' },
-            { title: 'PGDIFA', icon: 'fa-solid fa-award', duration: '1 Year', projects: 12, level: 'Professional', fee: '₹39,999' }
+            { title: 'CFA', icon: 'fa-solid fa-award', duration: '1 Year', projects: 12, level: 'Professional', fee: '₹39,999' }
         ],
         technical: [
             { title: 'Laptop Repairing', icon: 'fa-solid fa-laptop', duration: '3 Months', projects: 6, level: 'Beginner', fee: '₹14,999' },
