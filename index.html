@@ -1342,7 +1342,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <p class="hall-ticket-description">KCSM Certificate Under Proccessing...</p>
+                <p class="hall-ticket-description danger">KCSM Certificate Under Proccessing...</p>
                 <form id="certificateForm">
                     <div class="mb-3">
                         <label for="certificateCenterCode" class="form-label">Center Code</label>
@@ -1358,6 +1358,9 @@
                 <div id="certificateResult" class="certificate-result" hidden>
                     <p class="certificate-student-name mb-3">Student: <strong id="certificateStudentName"></strong></p>
                     <img id="certificateImage" class="certificate-image" alt="">
+                    <a id="certificateWhatsappLink" class="btn certificate-whatsapp-button" href="https://wa.me/919446447841" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i> Report a name mismatch
+                    </a>
                 </div>
             </div>
         </div>

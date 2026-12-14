@@ -319,6 +319,7 @@
         const result = document.getElementById('certificateResult');
         const studentName = document.getElementById('certificateStudentName');
         const certificateImage = document.getElementById('certificateImage');
+        const whatsappLink = document.getElementById('certificateWhatsappLink');
         let lookupId = 0;
 
         certificateForm.addEventListener('submit', async (e) => {
@@ -332,6 +333,7 @@
             message.classList.remove('is-success');
             result.hidden = true;
             certificateImage.removeAttribute('src');
+            whatsappLink.href = 'https://wa.me/919446447841';
             submitButton.disabled = true;
 
             try {
@@ -356,8 +358,10 @@
                 certificateImage.alt = `Certificate for ${student.candidateName}`;
                 certificateImage.onload = () => {
                     if (currentLookupId !== lookupId) return;
+                    const whatsappMessage = `Hello Academic Head of Auteves Academy, there is a name mismatch on my certificate. My correct name is: ${student.candidateName}. My hall ticket ID is: ${student.regNo}. Please help me correct it.`;
+                    whatsappLink.href = `https://wa.me/919446447841?text=${encodeURIComponent(whatsappMessage)}`;
                     result.hidden = false;
-                    message.textContent = 'Check that the name on the certificate matches the student record above.';
+                    message.textContent = 'Please check your name on the certificate carefully and verify that it is spelt correctly. If you notice any spelling mistakes or discrepancies, kindly inform us immediately by clicking the below button';
                     message.classList.add('is-success');
                 };
                 certificateImage.onerror = () => {

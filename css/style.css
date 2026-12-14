@@ -2401,6 +2401,24 @@ section {
     border-radius: 8px;
     box-shadow: var(--shadow-md);
 }
+.certificate-whatsapp-button {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px auto 0;
+    border: 0;
+    border-radius: 10px;
+    background: #25d366;
+    color: #fff;
+    font-weight: 700;
+}
+.certificate-whatsapp-button:hover,
+.certificate-whatsapp-button:focus-visible {
+    background: #1da851;
+    color: #fff;
+}
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1199px) {
