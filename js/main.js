@@ -311,6 +311,71 @@
         });
     }
 
+    /* ============ CERTIFICATE LOOKUP ============ */
+    const certificateForm = document.getElementById('certificateForm');
+    if (certificateForm) {
+        const submitButton = document.getElementById('certificateSubmitButton');
+        const message = document.getElementById('certificateMessage');
+        const result = document.getElementById('certificateResult');
+        const studentName = document.getElementById('certificateStudentName');
+        const certificateImage = document.getElementById('certificateImage');
+        let lookupId = 0;
+
+        certificateForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const currentLookupId = ++lookupId;
+            const centerCode = certificateForm.elements.centerCode.value.trim().toUpperCase();
+            const hallTicketNo = certificateForm.elements.hallTicketNo.value.trim().toUpperCase();
+
+            message.textContent = '';
+            message.classList.remove('is-success');
+            result.hidden = true;
+            certificateImage.removeAttribute('src');
+            submitButton.disabled = true;
+
+            try {
+                const response = await fetch('assets/studentsData/hallTickets.json');
+                if (!response.ok) {
+                    throw new Error(`Student data request failed (${response.status}).`);
+                }
+
+                const studentData = await response.json();
+                const student = studentData.students.find(record =>
+                    record.centerCode.toUpperCase() === centerCode &&
+                    record.regNo.toUpperCase() === hallTicketNo
+                );
+
+                if (!student) {
+                    message.textContent = 'No certificate record was found for that Center Code and Hall Ticket Number.';
+                    return;
+                }
+
+                const safeHallTicketNo = String(student.regNo).replace(/[^A-Za-z0-9_-]/g, '');
+                studentName.textContent = student.candidateName;
+                certificateImage.alt = `Certificate for ${student.candidateName}`;
+                certificateImage.onload = () => {
+                    if (currentLookupId !== lookupId) return;
+                    result.hidden = false;
+                    message.textContent = 'Check that the name on the certificate matches the student record above.';
+                    message.classList.add('is-success');
+                };
+                certificateImage.onerror = () => {
+                    if (currentLookupId !== lookupId) return;
+                    message.textContent = `No certificate image was found for hall ticket number ${safeHallTicketNo}. Please try again later.`;
+                };
+                certificateImage.src = `assets/certificate/${safeHallTicketNo}.jpg`;
+            } catch (error) {
+                console.error('Unable to load certificate:', error);
+                message.textContent = 'Unable to load the certificate right now. Please try again later.';
+            } finally {
+                if (currentLookupId === lookupId) {
+                    submitButton.disabled = false;
+                }
+            }
+        });
+    }
+
     /* ============ TYPING EFFECT ============ */
     const typedWords = ['Tomorrow.', 'Careers.', 'Success.', 'Futures.', 'Dreams.'];
     let wordIndex = 0;

@@ -87,6 +87,7 @@
                     <ul class="dropdown-menu exam-dropdown">
                         <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#hallTicketModal">Hall Tickets</a></li>
                         <li><a class="dropdown-item" href="#">Results</a></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#certificateModal">Certificate</a></li>
                     </ul>
                 </li>
             </ul>
@@ -120,6 +121,7 @@
                 <ul class="collapse mobile-submenu" id="mobileExams">
                     <li><a href="#" data-bs-toggle="modal" data-bs-target="#hallTicketModal">Hall Tickets</a></li>
                     <li><a href="#">Results</a></li>
+                    <li><a href="#" data-bs-toggle="modal" data-bs-target="#certificateModal">Certificate</a></li>
                 </ul>
             </li>
         </ul>
@@ -1323,6 +1325,40 @@
                         <span id="hallTicketCountdown" class="hall-ticket-countdown ms-auto" aria-live="off"></span>
                     </button>
                 </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Certificate Lookup Modal -->
+<div class="modal fade" id="certificateModal" tabindex="-1" aria-labelledby="certificateModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content hall-ticket-modal">
+            <div class="modal-header">
+                <div>
+                    <p class="hall-ticket-eyebrow mb-1">Auteves Academy</p>
+                    <h5 class="modal-title" id="certificateModalTitle">View Certificate</h5>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="hall-ticket-description">Enter your center code and hall ticket number to view your certificate.</p>
+                <form id="certificateForm">
+                    <div class="mb-3">
+                        <label for="certificateCenterCode" class="form-label">Center Code</label>
+                        <input type="text" class="form-control" id="certificateCenterCode" name="centerCode" placeholder="Center Code" autocomplete="off" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="certificateHallTicketNo" class="form-label">Hall Ticket Number</label>
+                        <input type="text" class="form-control" id="certificateHallTicketNo" name="hallTicketNo" placeholder="Hall Ticket Number" autocomplete="off" required>
+                    </div>
+                    <p id="certificateMessage" class="hall-ticket-message" role="status" aria-live="polite"></p>
+                    <button type="submit" class="btn btn-hall-ticket w-100" id="certificateSubmitButton">View Certificate</button>
+                </form>
+                <div id="certificateResult" class="certificate-result" hidden>
+                    <p class="certificate-student-name mb-3">Student: <strong id="certificateStudentName"></strong></p>
+                    <img id="certificateImage" class="certificate-image" alt="">
+                </div>
             </div>
         </div>
     </div>

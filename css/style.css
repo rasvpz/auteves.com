@@ -2390,6 +2390,17 @@ section {
 .hall-ticket-message.is-success {
     color: #16794b;
 }
+.certificate-student-name {
+    color: var(--primary);
+}
+.certificate-image {
+    display: block;
+    max-width: 100%;
+    max-height: 72vh;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+}
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1199px) {
