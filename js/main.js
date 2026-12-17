@@ -320,7 +320,119 @@
         const studentName = document.getElementById('certificateStudentName');
         const certificateImage = document.getElementById('certificateImage');
         const whatsappLink = document.getElementById('certificateWhatsappLink');
+        const certificateNavigationButton = document.getElementById('certificateNavigationButton');
+        const certificateNavigationIcon = certificateNavigationButton.querySelector('i');
+        const certificateNavigationLabel = certificateNavigationButton.querySelector('span');
         let lookupId = 0;
+        let certificateVersion = 0;
+        let selectedStudent = null;
+        let courseCertificatePath = '';
+        let additionalCertificatePath = '';
+        let showingAdditionalCertificate = false;
+
+        function setCertificateNavigationLabel() {
+            const label = showingAdditionalCertificate ? 'Previous Certificate' : 'Next Certificate';
+            certificateNavigationLabel.textContent = label;
+            certificateNavigationButton.setAttribute('aria-label', label);
+            certificateNavigationIcon.className = showingAdditionalCertificate
+                ? 'bi bi-arrow-left'
+                : 'bi bi-arrow-right';
+        }
+
+        function showStudentCertificate(student) {
+            const currentCertificateVersion = ++certificateVersion;
+            const safeHallTicketNo = String(student.regNo).replace(/[^A-Za-z0-9_-]/g, '');
+            const additionalPath = typeof student.more === 'string' ? student.more.trim() : '';
+            const isAdditionalPath = additionalPath &&
+                !/^(?:no|yes)$/i.test(additionalPath) &&
+                (() => {
+                    try {
+                        const url = new URL(additionalPath, document.baseURI);
+                        return url.protocol === 'http:' || url.protocol === 'https:';
+                    } catch (error) {
+                        return false;
+                    }
+                })();
+            let courseLoaded = false;
+            let additionalLoaded = false;
+
+            selectedStudent = student;
+            courseCertificatePath = `assets/certificate/${safeHallTicketNo}.jpg`;
+            additionalCertificatePath = '';
+            showingAdditionalCertificate = false;
+            certificateNavigationButton.hidden = true;
+            setCertificateNavigationLabel();
+
+            certificateImage.alt = `Certificate for ${student.candidateName}`;
+            certificateImage.onload = () => {
+                if (currentCertificateVersion !== certificateVersion) return;
+                courseLoaded = true;
+                result.hidden = false;
+                const whatsappMessage = `Hello Academic Head of Auteves Academy, there is a name mismatch on my certificate. My correct name is: ${student.candidateName}. My hall ticket ID is: ${student.regNo}. Please help me correct it.`;
+                whatsappLink.href = `https://wa.me/919446447841?text=${encodeURIComponent(whatsappMessage)}`;
+                message.textContent = 'Please check your name on the certificate carefully and verify that it is spelt correctly. If you notice any spelling mistakes or discrepancies, kindly inform us immediately by clicking the below button';
+                message.classList.add('is-success');
+                certificateNavigationButton.hidden = !(additionalLoaded && isAdditionalPath);
+            };
+            certificateImage.onerror = () => {
+                if (currentCertificateVersion !== certificateVersion) return;
+                certificateNavigationButton.hidden = true;
+                if (showingAdditionalCertificate) {
+                    showingAdditionalCertificate = false;
+                    setCertificateNavigationLabel();
+                    certificateImage.src = courseCertificatePath;
+                    message.textContent = 'The additional certificate could not be loaded.';
+                    message.classList.remove('is-success');
+                    return;
+                }
+                result.hidden = true;
+                message.textContent = `No certificate image was found for hall ticket number ${safeHallTicketNo}. Please try again later.`;
+            };
+            certificateImage.src = courseCertificatePath;
+
+            if (!isAdditionalPath) return;
+
+            const additionalImage = new Image();
+            const singularCertificatePath = additionalPath.replace(
+                /(^|\/)certificates\//,
+                '$1certificate/'
+            );
+            const additionalPaths = singularCertificatePath === additionalPath
+                ? [additionalPath]
+                : [singularCertificatePath, additionalPath];
+            let additionalPathIndex = 0;
+            additionalImage.onload = () => {
+                if (currentCertificateVersion !== certificateVersion) return;
+                additionalLoaded = true;
+                additionalCertificatePath = additionalPaths[additionalPathIndex];
+                certificateNavigationButton.hidden = !courseLoaded;
+            };
+            additionalImage.onerror = () => {
+                if (currentCertificateVersion !== certificateVersion) return;
+                additionalPathIndex += 1;
+                if (additionalPathIndex < additionalPaths.length) {
+                    additionalImage.src = additionalPaths[additionalPathIndex];
+                    return;
+                }
+                console.error(`Unable to load additional certificate for hall ticket number ${safeHallTicketNo}.`);
+                message.textContent = 'The additional certificate could not be loaded.';
+                message.classList.remove('is-success');
+            };
+            additionalImage.src = additionalPaths[additionalPathIndex];
+        }
+
+        certificateNavigationButton.addEventListener('click', () => {
+            if (!selectedStudent || !additionalCertificatePath) return;
+
+            showingAdditionalCertificate = !showingAdditionalCertificate;
+            setCertificateNavigationLabel();
+            certificateImage.alt = showingAdditionalCertificate
+                ? `Additional certificate for ${selectedStudent.candidateName}`
+                : `Certificate for ${selectedStudent.candidateName}`;
+            certificateImage.src = showingAdditionalCertificate
+                ? additionalCertificatePath
+                : courseCertificatePath;
+        });
 
         certificateForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -333,6 +445,10 @@
             message.classList.remove('is-success');
             result.hidden = true;
             certificateImage.removeAttribute('src');
+            certificateNavigationButton.hidden = true;
+            selectedStudent = null;
+            additionalCertificatePath = '';
+            certificateVersion += 1;
             whatsappLink.href = 'https://wa.me/919446447841';
             submitButton.disabled = true;
 
@@ -343,6 +459,7 @@
                 }
 
                 const studentData = await response.json();
+                if (currentLookupId !== lookupId) return;
                 const student = studentData.students.find(record =>
                     record.centerCode.toUpperCase() === centerCode &&
                     record.regNo.toUpperCase() === hallTicketNo
@@ -353,22 +470,8 @@
                     return;
                 }
 
-                const safeHallTicketNo = String(student.regNo).replace(/[^A-Za-z0-9_-]/g, '');
                 studentName.textContent = student.candidateName;
-                certificateImage.alt = `Certificate for ${student.candidateName}`;
-                certificateImage.onload = () => {
-                    if (currentLookupId !== lookupId) return;
-                    const whatsappMessage = `Hello Academic Head of Auteves Academy, there is a name mismatch on my certificate. My correct name is: ${student.candidateName}. My hall ticket ID is: ${student.regNo}. Please help me correct it.`;
-                    whatsappLink.href = `https://wa.me/919446447841?text=${encodeURIComponent(whatsappMessage)}`;
-                    result.hidden = false;
-                    message.textContent = 'Please check your name on the certificate carefully and verify that it is spelt correctly. If you notice any spelling mistakes or discrepancies, kindly inform us immediately by clicking the below button';
-                    message.classList.add('is-success');
-                };
-                certificateImage.onerror = () => {
-                    if (currentLookupId !== lookupId) return;
-                    message.textContent = `No certificate image was found for hall ticket number ${safeHallTicketNo}. Please try again later.`;
-                };
-                certificateImage.src = `assets/certificate/${safeHallTicketNo}.jpg`;
+                showStudentCertificate(student);
             } catch (error) {
                 console.error('Unable to load certificate:', error);
                 message.textContent = 'Unable to load the certificate right now. Please try again later.';

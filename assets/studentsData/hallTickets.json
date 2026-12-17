@@ -21,7 +21,9 @@
       "fileName": "Hall-Ticket(KCSM).pdf",
       "examDate": "2026-12-12",
       "examTime": "09:45 AM",
-      "status": "active"
+      "status": "active",
+      "more":"no"
+
     },
     {
     "centerCode": "B201",
@@ -34,7 +36,9 @@
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
-    "status": "active"
+    "status": "active",
+    "more":"no"
+
   },
   {
     "centerCode": "B201",
@@ -47,7 +51,9 @@
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
-    "status": "active"
+    "status": "active",
+    "more":"assets/certificates/MUHAMMED_ASLAM_VAT.jpg"
+
   },
   {
     "centerCode": "B201",
@@ -60,7 +66,10 @@
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
-    "status": "active"
+    "status": "active",
+    "more":"assets/certificates/HIDA-1.jpg"
+
+
   },
   {
     "centerCode": "B201",
@@ -73,7 +82,9 @@
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
-    "status": "active"
+    "status": "active",
+    "more":"yes"
+
   },
   {
     "centerCode": "B201",
@@ -86,7 +97,9 @@
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
-    "status": "active"
+    "status": "active",
+    "more":"assets/certificates/SAFHANA_VAT.jpg"
+
 
   },
     {
@@ -100,7 +113,9 @@
     "fileName": "Hall-Ticket(KCSM).pdf",
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
-    "status": "active"
+    "status": "active",
+    "more":"no"
+
   }
 
   ]
