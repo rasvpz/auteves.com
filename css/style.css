@@ -2393,6 +2393,29 @@ section {
 .certificate-student-name {
     color: var(--primary);
 }
+.result-grading-scale {
+    margin-bottom: 18px;
+    padding: 16px 18px;
+    border: 1px solid rgba(8, 31, 77, 0.1);
+    border-left: 4px solid var(--highlight);
+    border-radius: 10px;
+    background: #f5f9ff;
+    color: var(--primary);
+}
+.result-grading-scale p {
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+.result-grading-scale ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 20px;
+    margin: 0;
+    padding-left: 20px;
+}
+.result-grading-scale li {
+    line-height: 1.45;
+}
 .result-grade {
     color: var(--primary);
     font-size: 1.15rem;
