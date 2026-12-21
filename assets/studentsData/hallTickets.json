@@ -22,6 +22,9 @@
       "examDate": "2026-12-12",
       "examTime": "09:45 AM",
       "status": "active",
+      "result":"assets/results/27027.pdf",
+      "kcsmCertificate":"assets/certificate/27027.pdf",
+      "grade":"B+",
       "more":"no"
 
     },
@@ -37,6 +40,9 @@
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
     "status": "active",
+    "result":"assets/results/27028.pdf",
+    "kcsmCertificate":"assets/certificate/27028.pdf",
+    "grade":"A",
     "more":"no"
 
   },
@@ -52,6 +58,9 @@
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
     "status": "active",
+    "result":"assets/results/27029.pdf",
+    "kcsmCertificate":"assets/certificate/27029.pdf",
+    "grade":"A",
     "more":"assets/certificates/MUHAMMED_ASLAM_VAT.jpg"
 
   },
@@ -67,6 +76,9 @@
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
     "status": "active",
+    "result":"assets/results/27030.pdf",
+    "kcsmCertificate":"assets/certificate/27030.pdf",
+    "grade":"A",
     "more":"assets/certificates/HIDA-1.jpg"
 
 
@@ -83,6 +95,9 @@
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
     "status": "active",
+    "result":"assets/results/27031.pdf",
+    "kcsmCertificate":"assets/certificate/27031.pdf",
+    "grade":"A",
     "more":"yes"
 
   },
@@ -98,6 +113,9 @@
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
     "status": "active",
+    "result":"assets/results/27032.pdf",
+    "kcsmCertificate":"assets/certificate/27032.pdf",
+    "grade":"A",
     "more":"assets/certificates/SAFHANA_VAT.jpg"
 
 
@@ -114,6 +132,9 @@
     "examDate": "2026-12-12",
     "examTime": "09:45 AM",
     "status": "active",
+    "result":"assets/results/27033.pdf",
+    "kcsmCertificate":"assets/certificate/27033.pdf",
+    "grade":"A+",
     "more":"no"
 
   }

@@ -2393,6 +2393,23 @@ section {
 .certificate-student-name {
     color: var(--primary);
 }
+.result-grade {
+    color: var(--primary);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+.result-grade strong {
+    color: #16794b;
+}
+.result-document {
+    display: block;
+    width: 100%;
+    height: min(72vh, 900px);
+    min-height: 420px;
+    border: 1px solid rgba(8, 31, 77, 0.14);
+    border-radius: 8px;
+    background: #f5f7fa;
+}
 .certificate-image {
     display: block;
     max-width: 100%;

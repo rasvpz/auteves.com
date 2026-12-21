@@ -86,7 +86,7 @@
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Exams</a>
                     <ul class="dropdown-menu exam-dropdown">
                         <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#hallTicketModal">Hall Tickets</a></li>
-                        <li><a class="dropdown-item" href="#">Results</a></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#resultModal">Results</a></li>
                         <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#certificateModal">Certificate</a></li>
                     </ul>
                 </li>
@@ -120,7 +120,7 @@
                 </a>
                 <ul class="collapse mobile-submenu" id="mobileExams">
                     <li><a href="#" data-bs-toggle="modal" data-bs-target="#hallTicketModal">Hall Tickets</a></li>
-                    <li><a href="#">Results</a></li>
+                    <li><a href="#" data-bs-toggle="modal" data-bs-target="#resultModal">Results</a></li>
                     <li><a href="#" data-bs-toggle="modal" data-bs-target="#certificateModal">Certificate</a></li>
                 </ul>
             </li>
@@ -1342,7 +1342,6 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <p class="hall-ticket-description danger">KCSM Certificate Under Proccessing...</p>
                 <form id="certificateForm">
                     <div class="mb-3">
                         <label for="certificateCenterCode" class="form-label">Center Code</label>
@@ -1366,6 +1365,46 @@
                         <i class="bi bi-whatsapp" aria-hidden="true"></i> Report a name mismatch
                     </a>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Result Lookup Modal -->
+<div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content hall-ticket-modal">
+            <div class="modal-header">
+                <div>
+                    <p class="hall-ticket-eyebrow mb-1">Auteves Academy</p>
+                    <h5 class="modal-title" id="resultModalTitle">Examination Results</h5>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="resultForm">
+                    <div class="mb-3">
+                        <label for="resultCenterCode" class="form-label">Center Code</label>
+                        <input type="text" class="form-control" id="resultCenterCode" name="centerCode" placeholder="Center Code" autocomplete="off" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="resultHallTicketNo" class="form-label">Hall Ticket Number</label>
+                        <input type="text" class="form-control" id="resultHallTicketNo" name="hallTicketNo" placeholder="Hall Ticket Number" autocomplete="off" required>
+                    </div>
+                    <p id="resultMessage" class="hall-ticket-message" role="status" aria-live="polite"></p>
+                    <button type="submit" class="btn btn-hall-ticket w-100" id="resultSubmitButton">
+                        <i class="bi bi-card-checklist me-2" aria-hidden="true"></i>Results
+                    </button>
+                </form>
+                <section id="resultDetails" class="result-details" aria-live="polite" hidden>
+                    <p class="certificate-student-name mb-2">Student: <strong id="resultStudentName"></strong></p>
+                    <p class="result-grade">Grade: <strong id="resultGrade"></strong></p>
+                    <iframe id="resultDocument" class="result-document" title="Student marklist PDF"></iframe>
+                    <button id="resultCertificateButton" class="btn certificate-navigation-button" type="button" hidden>
+                        <i class="bi bi-award" aria-hidden="true"></i>
+                        <span>Show Certificate</span>
+                    </button>
+                </section>
             </div>
         </div>
     </div>

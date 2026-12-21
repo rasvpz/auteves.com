@@ -483,6 +483,141 @@
         });
     }
 
+    /* ============ RESULT LOOKUP ============ */
+    const resultForm = document.getElementById('resultForm');
+    if (resultForm) {
+        const submitButton = document.getElementById('resultSubmitButton');
+        const message = document.getElementById('resultMessage');
+        const details = document.getElementById('resultDetails');
+        const studentName = document.getElementById('resultStudentName');
+        const grade = document.getElementById('resultGrade');
+        const resultDocument = document.getElementById('resultDocument');
+        const certificateButton = document.getElementById('resultCertificateButton');
+        const certificateButtonIcon = certificateButton.querySelector('i');
+        const certificateButtonLabel = certificateButton.querySelector('span');
+        let lookupId = 0;
+        let resultPdfPath = '';
+        let certificatePdfPath = '';
+        let showingCertificate = false;
+
+        function getStudentPdfPath(path) {
+            const url = new URL(path, document.baseURI);
+            if (url.origin !== window.location.origin || !/\.pdf$/i.test(url.pathname)) {
+                throw new Error('Student PDF path is invalid.');
+            }
+            return url.href;
+        }
+
+        async function findAvailableStudentPdf(paths) {
+            for (const path of paths) {
+                if (typeof path !== 'string' || !path.trim()) continue;
+
+                try {
+                    const url = getStudentPdfPath(path.trim());
+                    const response = await fetch(url, { method: 'HEAD' });
+                    if (response.ok) return url;
+                } catch (error) {
+                    console.warn(`Unable to check student PDF path "${path}".`, error);
+                }
+            }
+
+            throw new Error('No student PDF document was found at the configured paths.');
+        }
+
+        function setCertificateButtonState() {
+            certificateButtonLabel.textContent = showingCertificate ? 'Previous' : 'Show Certificate';
+            certificateButton.setAttribute(
+                'aria-label',
+                showingCertificate ? 'Previous: return to marklist' : 'Show Certificate'
+            );
+            certificateButtonIcon.className = showingCertificate
+                ? 'bi bi-arrow-left'
+                : 'bi bi-award';
+        }
+
+        certificateButton.addEventListener('click', () => {
+            if (!resultPdfPath || !certificatePdfPath) return;
+
+            showingCertificate = !showingCertificate;
+            resultDocument.src = showingCertificate ? certificatePdfPath : resultPdfPath;
+            resultDocument.title = showingCertificate
+                ? 'Student certificate PDF'
+                : 'Student marklist PDF';
+            setCertificateButtonState();
+        });
+
+        resultForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const currentLookupId = ++lookupId;
+            const centerCode = resultForm.elements.centerCode.value.trim().toUpperCase();
+            const hallTicketNo = resultForm.elements.hallTicketNo.value.trim().toUpperCase();
+
+            message.textContent = '';
+            message.classList.remove('is-success');
+            details.hidden = true;
+            resultDocument.removeAttribute('src');
+            certificateButton.hidden = true;
+            submitButton.disabled = true;
+            resultPdfPath = '';
+            certificatePdfPath = '';
+            showingCertificate = false;
+            setCertificateButtonState();
+
+            try {
+                const response = await fetch('assets/studentsData/hallTickets.json');
+                if (!response.ok) {
+                    throw new Error(`Student data request failed (${response.status}).`);
+                }
+
+                const studentData = await response.json();
+                if (currentLookupId !== lookupId) return;
+
+                const student = studentData.students.find(record =>
+                    record.centerCode.toUpperCase() === centerCode &&
+                    record.regNo.toUpperCase() === hallTicketNo
+                );
+
+                if (!student) {
+                    message.textContent = 'No result record was found for that Center Code and Hall Ticket Number.';
+                    return;
+                }
+
+                const safeRegNo = String(student.regNo).replace(/[^A-Za-z0-9_-]/g, '');
+                const studentResultPdfPath = await findAvailableStudentPdf([
+                    student.result,
+                    `assets/results/${safeRegNo}.pdf`
+                ]);
+                const studentCertificatePdfPath = await findAvailableStudentPdf([
+                    student.kcsmCertificate,
+                    `assets/certificate/${safeRegNo}.pdf`,
+                    `assets/results/certificate/${safeRegNo}.pdf`
+                ]);
+                if (currentLookupId !== lookupId) return;
+
+                resultPdfPath = studentResultPdfPath;
+                certificatePdfPath = studentCertificatePdfPath;
+                studentName.textContent = student.candidateName || 'Student';
+                grade.textContent = typeof student.grade === 'string' && student.grade.trim()
+                    ? student.grade.trim()
+                    : 'Not available';
+                resultDocument.src = resultPdfPath;
+                resultDocument.title = 'Student marklist PDF';
+                details.hidden = false;
+                certificateButton.hidden = false;
+                message.textContent = 'Your examination result is shown below.';
+                message.classList.add('is-success');
+            } catch (error) {
+                console.error('Unable to load student result:', error);
+                message.textContent = 'Unable to load the result right now. Please try again later.';
+            } finally {
+                if (currentLookupId === lookupId) {
+                    submitButton.disabled = false;
+                }
+            }
+        });
+    }
+
     /* ============ TYPING EFFECT ============ */
     const typedWords = ['Tomorrow.', 'Careers.', 'Success.', 'Futures.', 'Dreams.'];
     let wordIndex = 0;
